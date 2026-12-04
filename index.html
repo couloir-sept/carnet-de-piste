@@ -1,0 +1,1006 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Allure 1 500 : le carnet du demi-fond, du 800 m au 10 km</title><meta name="description" content="Entraînement, récupération, nutrition et mental pour les coureurs de demi-fond amateurs, du 800 m au 10 km."><link rel="canonical" href="https://www.demifond.com/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><style>
+  :root{
+    --blanc:#ffffff;
+    --encre:#0b0f0d;
+    --vert:#00e08a;
+    --vert-fonce:#00a869;
+    --orange:#ff5a00;
+    --orange-clair:#ff8a3d;
+    --gris:#eef1f0;
+    --gris-ligne:#d7dcda;
+    --gris-txt:#5a6360;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--blanc);
+    color:var(--encre);
+    font-family:'Barlow',system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .cond{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+  .mono{font-family:'JetBrains Mono',monospace}
+
+  /* ---------- BANDEAU PISTE (haut) ---------- */
+  .piste-top{
+    background:var(--encre);
+    color:var(--blanc);
+    display:flex;
+    align-items:stretch;
+    height:44px;
+    overflow:hidden;
+  }
+  .piste-top .couloirs{
+    display:flex;
+    flex:1;
+    border-right:1px solid #1f2724;
+  }
+  .piste-top .couloirs span{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    font-weight:700;
+    color:var(--vert);
+    border-right:1px solid #1f2724;
+    position:relative;
+  }
+  .piste-top .couloirs span:last-child{border-right:none}
+  .piste-top .couloirs span::before{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:0;
+    height:3px;
+    background:var(--orange);
+    opacity:0;
+  }
+  .piste-top .couloirs span:nth-child(3){color:var(--blanc)}
+  .piste-top .couloirs span:nth-child(3)::before{opacity:1}
+  .piste-top .chrono{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:0 18px;
+    background:var(--vert);
+    color:var(--encre);
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.05em;
+    white-space:nowrap;
+  }
+  .piste-top .chrono .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--orange);
+    animation:clign 1.4s infinite;
+  }
+  @keyframes clign{0%,100%{opacity:1}50%{opacity:.2}}
+
+  /* ---------- EN-TÊTE ---------- */
+  header.site{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--blanc);
+    border-bottom:3px solid var(--encre);
+  }
+  .head-bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    padding:14px 28px;
+    max-width:1320px;
+    margin:0 auto;
+  }
+  .logo{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    white-space:nowrap;
+  }
+  .logo .num{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:13px;
+    background:var(--encre);
+    color:var(--vert);
+    padding:4px 8px;
+    letter-spacing:.08em;
+  }
+  .logo .nom{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:800;
+    font-size:30px;
+    line-height:.85;
+    letter-spacing:-.01em;
+  }
+  .logo .nom em{
+    font-style:normal;
+    color:var(--orange);
+  }
+  .logo .sous{
+    display:block;
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:600;
+    font-size:10.5px;
+    letter-spacing:.22em;
+    color:var(--gris-txt);
+    margin-top:3px;
+  }
+  nav.principal{
+    display:flex;
+    align-items:center;
+    gap:0;
+  }
+  nav.principal a{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:.05em;
+    padding:8px 14px;
+    position:relative;
+    border-left:1px solid var(--gris-ligne);
+    transition:color .15s;
+  }
+  nav.principal a:first-child{border-left:none}
+  nav.principal a::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:-3px;
+    height:3px;
+    background:var(--orange);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .18s;
+  }
+  nav.principal a:hover{color:var(--vert-fonce)}
+  nav.principal a:hover::after{transform:scaleX(1)}
+  .btn-recherche{
+    border:2px solid var(--encre);
+    padding:7px 14px;
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:700;
+    letter-spacing:.06em;
+    font-size:14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    cursor:pointer;
+    background:var(--blanc);
+    transition:background .15s,color .15s;
+  }
+  .btn-recherche:hover{background:var(--encre);color:var(--vert)}
+
+  /* ---------- HERO / UNE ---------- */
+  .hero{
+    max-width:1320px;
+    margin:0 auto;
+    padding:0 28px;
+    display:grid;
+    grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+    gap:0;
+    border-bottom:1px solid var(--gris-ligne);
+  }
+  .une{
+    padding:34px 34px 34px 0;
+    position:relative;
+    border-right:1px solid var(--gris-ligne);
+  }
+  .une::before{
+    content:"";
+    position:absolute;
+    left:-28px;
+    top:34px;
+    bottom:34px;
+    width:6px;
+    background:
+      repeating-linear-gradient(var(--vert) 0 22px, transparent 22px 34px);
+  }
+  .kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.16em;
+    color:var(--encre);
+    background:var(--vert);
+    padding:5px 12px;
+    margin-bottom:18px;
+  }
+  .kicker .n{
+    font-family:'JetBrains Mono',monospace;
+    background:var(--encre);
+    color:var(--vert);
+    padding:1px 6px;
+    font-size:11px;
+  }
+  .une h1{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:800;
+    font-size:clamp(38px,5.4vw,74px);
+    line-height:.9;
+    letter-spacing:-.015em;
+    margin-bottom:14px;
+  }
+  .une h1 .accent{color:var(--orange)}
+  .une .chapeau{
+    font-size:19px;
+    font-weight:500;
+    color:var(--encre);
+    max-width:56ch;
+    margin-bottom:22px;
+    line-height:1.45;
+  }
+  .une .chapeau strong{background:linear-gradient(transparent 62%, var(--vert) 62%)}
+  .meta{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:600;
+    font-size:12.5px;
+    letter-spacing:.12em;
+    color:var(--gris-txt);
+    margin-bottom:22px;
+  }
+  .meta .sep{width:1px;height:14px;background:var(--gris-ligne)}
+  .meta .tag{
+    background:var(--gris);
+    color:var(--encre);
+    padding:3px 9px;
+    letter-spacing:.08em;
+  }
+  /* Liste des 10 points — style feuille de temps de passage */
+  .temps-passage{
+    list-style:none;
+    border-top:2px solid var(--encre);
+    margin-bottom:24px;
+  }
+  .temps-passage li{
+    display:grid;
+    grid-template-columns:44px 1fr auto;
+    align-items:center;
+    gap:14px;
+    padding:10px 0;
+    border-bottom:1px solid var(--gris-ligne);
+    font-size:15px;
+  }
+  .temps-passage li .couloir{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:13px;
+    color:var(--encre);
+    background:var(--vert);
+    width:34px;height:26px;
+    display:flex;align-items:center;justify-content:center;
+    clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+  }
+  .temps-passage li .txt{font-weight:500}
+  .temps-passage li .txt b{font-weight:700}
+  .temps-passage li .chrono{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:13px;
+    color:var(--orange);
+  }
+  .action-ligne{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+  .btn-primaire{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:var(--encre);
+    color:var(--blanc);
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:700;
+    font-size:17px;
+    letter-spacing:.06em;
+    padding:13px 22px;
+    transition:background .18s;
+    border:none;
+    cursor:pointer;
+  }
+  .btn-primaire:hover{background:var(--vert-fonce)}
+  .btn-primaire .fleche{color:var(--vert);font-family:'JetBrains Mono',monospace}
+  .btn-primaire:hover .fleche{color:var(--blanc)}
+  .lire-temps{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--gris-txt);
+    letter-spacing:.02em;
+  }
+
+  /* Aside droite : les autres articles récents */
+  .aside-recents{
+    padding:34px 0 34px 34px;
+  }
+  .aside-recents .titre-rub{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+    border-bottom:2px solid var(--encre);
+    padding-bottom:8px;
+  }
+  .aside-recents .titre-rub h2{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:800;
+    font-size:22px;
+    letter-spacing:.02em;
+  }
+  .aside-recents .titre-rub .compteur{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--vert-fonce);
+    font-weight:700;
+  }
+  .recents{list-style:none}
+  .recents li{
+    display:grid;
+    grid-template-columns:34px 1fr;
+    gap:12px;
+    padding:14px 0;
+    border-bottom:1px solid var(--gris-ligne);
+    align-items:start;
+    transition:padding-left .15s;
+  }
+  .recents li:hover{padding-left:6px}
+  .recents li:hover .rt h3{color:var(--vert-fonce)}
+  .recents .rk{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:13px;
+    color:var(--encre);
+    border:1.5px solid var(--encre);
+    height:26px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .recents li:nth-child(1) .rk{background:var(--orange);border-color:var(--orange);color:var(--blanc)}
+  .recents .rt .cat{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:.14em;
+    color:var(--orange);
+    display:block;
+    margin-bottom:2px;
+  }
+  .recents .rt h3{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:700;
+    font-size:17px;
+    line-height:1.02;
+    letter-spacing:.01em;
+    transition:color .15s;
+  }
+  .recents .rt .ch{
+    font-size:12.5px;
+    color:var(--gris-txt);
+    margin-top:3px;
+    line-height:1.35;
+    display:block;
+  }
+
+  /* ---------- BANDEAUX RUBRIQUES (liens vers pages) ---------- */
+  .rubriques{
+    max-width:1320px;
+    margin:0 auto;
+    padding:0 28px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-bottom:1px solid var(--gris-ligne);
+  }
+  .rubriques a{
+    padding:26px 22px;
+    border-right:1px solid var(--gris-ligne);
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    position:relative;
+    overflow:hidden;
+    transition:background .18s;
+  }
+  .rubriques a:first-child{border-left:1px solid var(--gris-ligne)}
+  .rubriques a:hover{background:var(--gris)}
+  .rubriques a .no{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    font-weight:700;
+    color:var(--vert-fonce);
+    letter-spacing:.1em;
+  }
+  .rubriques a h3{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:800;
+    font-size:21px;
+    line-height:.98;
+    letter-spacing:.01em;
+  }
+  .rubriques a p{
+    font-size:13px;
+    color:var(--gris-txt);
+    line-height:1.4;
+  }
+  .rubriques a .bar{
+    height:4px;
+    width:34px;
+    background:var(--orange);
+    margin-top:auto;
+  }
+  .rubriques a:nth-child(2) .bar{background:var(--vert-fonce)}
+  .rubriques a:nth-child(3) .bar{background:var(--orange)}
+  .rubriques a:nth-child(4) .bar{background:var(--encre)}
+
+  /* ---------- BANDEAU CHRONO (défilé) ---------- */
+  .bandeau-chrono{
+    background:var(--encre);
+    color:var(--blanc);
+    overflow:hidden;
+    border-top:3px solid var(--vert);
+    border-bottom:3px solid var(--orange);
+  }
+  .bandeau-chrono .piste{
+    display:flex;
+    gap:0;
+    animation:defile 40s linear infinite;
+    white-space:nowrap;
+    width:max-content;
+  }
+  .bandeau-chrono .piste span{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:.14em;
+    padding:12px 26px;
+    border-right:1px solid #1f2724;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .bandeau-chrono .piste span i{
+    font-style:normal;
+    font-family:'JetBrains Mono',monospace;
+    color:var(--vert);
+    font-size:12px;
+  }
+  .bandeau-chrono .piste span:nth-child(even){color:var(--orange-clair)}
+  @keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- SECTION ARTICLES ---------- */
+  .contenu{
+    max-width:1320px;
+    margin:0 auto;
+    padding:40px 28px 20px;
+  }
+  .section-head{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:20px;
+    border-bottom:3px solid var(--encre);
+    padding-bottom:12px;
+    margin-bottom:0;
+  }
+  .section-head h2{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:800;
+    font-size:clamp(26px,3.4vw,40px);
+    line-height:.92;
+    letter-spacing:-.01em;
+  }
+  .section-head h2 .barre{color:var(--orange)}
+  .section-head .compte{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--gris-txt);
+    letter-spacing:.04em;
+    text-align:right;
+  }
+  .section-head .compte b{color:var(--encre)}
+
+  .articles{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    border-left:1px solid var(--gris-ligne);
+    border-bottom:1px solid var(--gris-ligne);
+  }
+  .art{
+    border-right:1px solid var(--gris-ligne);
+    border-top:1px solid var(--gris-ligne);
+    padding:22px 22px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    position:relative;
+    background:var(--blanc);
+    transition:background .18s;
+  }
+  .art:hover{background:#f7faf8}
+  .art::before{
+    content:"";
+    position:absolute;
+    top:0;left:22px;
+    width:0;height:4px;
+    background:var(--vert);
+    transition:width .25s;
+  }
+  .art:hover::before{width:calc(100% - 44px)}
+  .art .entete{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:700;
+    font-size:11.5px;
+    letter-spacing:.14em;
+  }
+  .art .entete .cat{color:var(--vert-fonce)}
+  .art .entete .cat.o{color:var(--orange)}
+  .art .entete .cat.n{color:var(--encre)}
+  .art .entete .cat.m{color:var(--vert-fonce)}
+  .art .entete .no{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--gris-txt);
+    font-size:11px;
+    letter-spacing:.02em;
+  }
+  .art h3{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:700;
+    font-size:24px;
+    line-height:.98;
+    letter-spacing:.005em;
+  }
+  .art:hover h3{color:var(--vert-fonce)}
+  .art p{
+    font-size:14px;
+    color:var(--gris-txt);
+    line-height:1.45;
+    flex:1;
+  }
+  .art .pied{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:6px;
+    padding-top:12px;
+    border-top:1px dashed var(--gris-ligne);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--gris-txt);
+  }
+  .art .pied .chrono{color:var(--orange);font-weight:700}
+  .art .pied .suite{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--encre);
+    letter-spacing:.08em;
+  }
+
+  /* ---------- ENCART ÉDITORIAL / SIGNATURE ---------- */
+  .encart{
+    max-width:1320px;
+    margin:36px auto 0;
+    padding:0 28px;
+  }
+  .encart .inner{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:26px;
+    align-items:center;
+    background:var(--encre);
+    color:var(--blanc);
+    padding:28px 32px;
+    border-left:8px solid var(--vert);
+  }
+  .encart .pastille{
+    width:64px;
+    height:64px;
+    border:2px solid var(--vert);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    color:var(--vert);
+    font-size:13px;
+    letter-spacing:.05em;
+    flex-shrink:0;
+    clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+    position:relative;
+  }
+  .encart .pastille::after{
+    content:"";
+    position:absolute;
+    right:-2px;top:0;bottom:0;width:2px;
+    background:var(--orange);
+  }
+  .encart h4{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:700;
+    font-size:20px;
+    letter-spacing:.03em;
+    margin-bottom:5px;
+  }
+  .encart p{
+    font-size:14.5px;
+    color:#c9d2ce;
+    line-height:1.5;
+    max-width:80ch;
+  }
+  .encart p strong{color:var(--vert)}
+
+  /* ---------- FOOTER ---------- */
+  footer.site{
+    margin-top:48px;
+    border-top:3px solid var(--encre);
+    background:var(--blanc);
+  }
+  .foot-inner{
+    max-width:1320px;
+    margin:0 auto;
+    padding:36px 28px 28px;
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:32px;
+  }
+  .foot-inner .marque .logo{margin-bottom:12px}
+  .foot-inner .marque p{
+    font-size:13.5px;
+    color:var(--gris-txt);
+    line-height:1.55;
+    max-width:34ch;
+  }
+  .foot-inner h5{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.16em;
+    color:var(--encre);
+    margin-bottom:12px;
+    padding-bottom:6px;
+    border-bottom:2px solid var(--vert);
+    display:inline-block;
+  }
+  .foot-inner ul{list-style:none}
+  .foot-inner ul li{margin-bottom:8px}
+  .foot-inner ul a{
+    font-size:14px;
+    color:var(--gris-txt);
+    transition:color .15s;
+  }
+  .foot-inner ul a:hover{color:var(--vert-fonce)}
+  .foot-bas{
+    border-top:1px solid var(--gris-ligne);
+  }
+  .foot-bas .in{
+    max-width:1320px;
+    margin:0 auto;
+    padding:16px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--gris-txt);
+    letter-spacing:.02em;
+  }
+  .foot-bas .in .trait{
+    display:flex;align-items:center;gap:10px;
+  }
+  .foot-bas .in .trait .c{
+    width:10px;height:10px;background:var(--vert);
+  }
+  .foot-bas .in .trait .c:nth-child(2){background:var(--orange)}
+  .foot-bas .in .trait .c:nth-child(3){background:var(--encre)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1100px){
+    .hero{grid-template-columns:1fr}
+    .une{border-right:none;border-bottom:1px solid var(--gris-ligne);padding-right:0}
+    .aside-recents{padding-left:0}
+    .articles{grid-template-columns:repeat(2,1fr)}
+    .foot-inner{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:900px){
+    nav.principal{display:none}
+    .rubriques{grid-template-columns:repeat(2,1fr)}
+    .rubriques a:nth-child(3){border-left:1px solid var(--gris-ligne)}
+  }
+  @media (max-width:640px){
+    .head-bar{padding:12px 16px;gap:12px}
+    .logo .nom{font-size:24px}
+    .logo .sous{font-size:9.5px;letter-spacing:.16em}
+    .une,.aside-recents{padding:24px 0}
+    .hero,.rubriques,.contenu,.encart,.foot-inner,.foot-bas .in{padding-left:16px;padding-right:16px}
+    .une::before{left:-16px;width:4px}
+    .articles{grid-template-columns:1fr}
+    .rubriques{grid-template-columns:1fr}
+    .rubriques a{border-left:1px solid var(--gris-ligne);border-bottom:1px solid var(--gris-ligne)}
+    .encart .inner{grid-template-columns:1fr;gap:16px;padding:22px}
+    .foot-inner{grid-template-columns:1fr}
+    .temps-passage li{grid-template-columns:38px 1fr;font-size:14px}
+    .temps-passage li .chrono{grid-column:2;justify-self:start}
+    .piste-top .couloirs span{font-size:10px}
+    .piste-top .chrono{padding:0 10px;font-size:11px}
+    .section-head{flex-direction:column;align-items:flex-start;gap:6px}
+    .section-head .compte{text-align:left}
+  }
+</style><style>
+.lecture{max-width:760px;margin:0 auto;padding:48px 24px 72px;font-size:18px;line-height:1.75}
+.lecture h1{font-family:inherit;font-size:clamp(34px,5vw,56px);line-height:1.02;text-transform:uppercase;margin:16px 0 24px}
+.lecture h2{font-size:26px;text-transform:uppercase;margin:36px 0 12px;letter-spacing:.3px}
+.lecture h3{font-size:20px;margin:24px 0 8px}.lecture p{margin:0 0 18px}.lecture ul,.lecture ol{margin:0 0 20px 24px}.lecture li{margin:6px 0}
+.lecture .fil{font-size:13px;letter-spacing:.12em;text-transform:uppercase}.lecture .fil a{color:inherit}
+.suite{max-width:760px;margin:0 auto 64px;padding:0 24px}.suite h2{text-transform:uppercase;font-size:22px;margin-bottom:12px}
+.suite li{margin:8px 0}
+.liste{max-width:1180px;margin:0 auto;padding:40px 24px 72px}.liste h1{text-transform:uppercase;font-size:clamp(34px,5vw,56px);margin-bottom:24px}
+</style></head><body>
+
+<!-- Bandeau piste : couloirs + chrono -->
+<div class="piste-top" aria-hidden="true">
+  <div class="couloirs">
+    <span>800 m</span><span>1 500 m</span><span>3 000 m</span><span>5 km</span><span>10 km</span><span>Cross</span><span>Piste</span><span>Route</span>
+  </div>
+  <div class="chrono"><span class="dot"></span> NOUVEL ARTICLE CHAQUE SEMAINE</div>
+</div>
+
+<!-- En-tête + navigation -->
+<header class="site">
+  <div class="head-bar">
+    <a href="/" class="logo" aria-label="Allure 1 500 — accueil">
+      <span class="num">1500</span>
+      <span>
+        <span class="nom">Allure <em>1 500</em></span>
+        <span class="sous">Demi-fond · 800 m au 10 km</span>
+      </span>
+    </a>
+    <nav class="principal" aria-label="Navigation principale">
+      <a href="/articles/entrainement">Entraînement</a>
+      <a href="/articles/blessures">Blessures &amp; récupération</a>
+      <a href="/articles/nutrition">Nutrition</a>
+      <a href="/articles/mental">Mental &amp; compétition</a>
+    </nav>
+    <button class="btn-recherche" type="button" aria-label="Rechercher">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+      </svg>
+      Rechercher
+    </button>
+  </div>
+</header>
+
+<!-- Hero : une + 5 articles récents -->
+<section class="hero" aria-label="À la une">
+  <article class="une" id="nutrition">
+    <span class="kicker"><span class="n">N°01</span> Nutrition · Article vedette</span>
+    <h1>Le sodium : <span class="accent">10 choses</span> à savoir quand on court</h1>
+    <p class="chapeau">
+      Après une sortie longue en été, le maillot sèche avec des auréoles blanches : c'est du sel. Quand on court, la sueur n'emporte pas seulement de l'eau, elle emporte aussi <strong>du sodium</strong>, en quantité très différente d'un coureur à l'autre. Dix repères simples pour comprendre ce qui se passe et organiser sa boisson, de la séance d'une heure au semi-marathon.
+    </p>
+    <div class="meta">
+      <span class="tag">Dossier nutrition</span>
+      <span class="sep"></span>
+      <span>Lecture 8 min</span>
+      <span class="sep"></span>
+      <span class="mono">Dossier · 10 repères</span>
+    </div>
+
+    <ol class="temps-passage" aria-label="Les dix points de l'article">
+      <li>
+        <span class="couloir">1</span>
+        <span class="txt"><b>La sueur est salée.</b> Elle contient surtout du sodium, et un peu de potassium : c'est ce qui laisse ces traces blanches sur les vêtements.</span>
+        <span class="chrono">01:12</span>
+      </li>
+      <li>
+        <span class="couloir">2</span>
+        <span class="txt"><b>Nous ne transpirons pas tous pareil :</b> certains coureurs perdent deux à trois fois plus de sel que d'autres, à effort égal.</span>
+        <span class="chrono">02:04</span>
+      </li>
+      <li>
+        <span class="couloir">3</span>
+        <span class="txt"><b>Les traces blanches sont un indice :</b> si elles reviennent souvent, on fait sans doute partie des « gros transpirants salés ».</span>
+        <span class="chrono">03:33</span>
+      </li>
+      <li>
+        <span class="couloir">4</span>
+        <span class="txt"><b>Moins d'une heure de course :</b> pour la plupart des coureurs, boire de l'eau quand on a soif suffit.</span>
+        <span class="chrono">04:48</span>
+      </li>
+      <li>
+        <span class="couloir">5</span>
+        <span class="txt"><b>Au-delà d'une heure et demie,</b> une boisson d'effort qui contient un peu de sodium devient intéressante, surtout quand il fait chaud.</span>
+        <span class="chrono">05:59</span>
+      </li>
+      <li>
+        <span class="couloir">6</span>
+        <span class="txt"><b>Le sel de table n'est pas une solution miracle :</b> mieux vaut une boisson d'effort dosée qu'une pincée au hasard.</span>
+        <span class="chrono">07:15</span>
+      </li>
+      <li>
+        <span class="couloir">7</span>
+        <span class="txt"><b>Boire trop d'eau pure sur un très long effort</b> peut diluer le sodium du sang : boire selon la soif reste le repère courant.</span>
+        <span class="chrono">08:31</span>
+      </li>
+      <li>
+        <span class="couloir">8</span>
+        <span class="txt"><b>La chaleur change tout :</b> une même séance en juillet fait perdre bien plus de sueur qu'en novembre.</span>
+        <span class="chrono">09:42</span>
+      </li>
+      <li>
+        <span class="couloir">9</span>
+        <span class="txt"><b>Se peser avant et après une sortie</b> donne une idée simple du volume de sueur perdu.</span>
+        <span class="chrono">10:58</span>
+      </li>
+      <li>
+        <span class="couloir">10</span>
+        <span class="txt"><b>Rien de nouveau le jour de la course :</b> on teste sa boisson à l'entraînement, jamais sur la ligne de départ.</span>
+        <span class="chrono">12:20</span>
+      </li>
+    </ol>
+
+    <div class="action-ligne">
+      <a href="/articles/nutrition/116-sodium-10-choses-a-savoir" class="btn-primaire">Lire l'article complet <span class="fleche">→</span></a>
+      <span class="lire-temps mono">TEMPS DE PASSAGE · 10 REPÈRES</span>
+    </div>
+  </article>
+
+  <aside class="aside-recents" aria-label="Articles récents">
+    <div class="titre-rub">
+      <h2>Articles récents</h2>
+      <span class="compteur">05 · DERNIERS</span>
+    </div>
+    <ul class="recents">
+      <li>
+        <span class="rk">01</span>
+        <a href="/articles/entrainement/fractionne-court-seance-de-200-m" class="rt">
+          <span class="cat">Entraînement</span>
+          <h3>Fractionné court : construire une séance de 200 m</h3>
+          <span class="ch">Récupération, volume, allure cible : la structure d'une séance qui tient debout.</span>
+        </a>
+      </li>
+      <li>
+        <span class="rk">02</span>
+        <a href="/articles/blessures/gene-au-mollet-reprendre-sans-se-precipiter" class="rt">
+          <span class="cat">Blessures &amp; récupération</span>
+          <h3>Après une gêne au mollet : reprendre sans se précipiter</h3>
+          <span class="ch">Repères pour organiser le retour progressif, et pourquoi un avis professionnel reste la première étape.</span>
+        </a>
+      </li>
+      <li>
+        <span class="rk">03</span>
+        <a href="/articles/mental/le-dernier-tour-gerer-la-douleur" class="rt">
+          <span class="cat">Mental &amp; compétition</span>
+          <h3>Le dernier tour : gérer la douleur quand tout brûle</h3>
+          <span class="ch">Découper l'effort, choisir un repère visuel, garder sa foulée : ce que font les coureurs aguerris.</span>
+        </a>
+      </li>
+      <li>
+        <span class="rk">04</span>
+        <a href="/articles/nutrition/que-manger-la-veille-d-un-10-km" class="rt">
+          <span class="cat">Nutrition</span>
+          <h3>Que manger la veille d'un 10 km ?</h3>
+          <span class="ch">Un repas simple et connu, sans excès de fibres : la règle d'or reste de ne rien changer.</span>
+        </a>
+      </li>
+      <li>
+        <span class="rk">05</span>
+        <a href="/articles/entrainement/le-seuil-cette-allure-qu-on-croit-connaitre" class="rt">
+          <span class="cat">Entraînement</span>
+          <h3>Le seuil, cette allure qu'on croit connaître</h3>
+          <span class="ch">Comment repérer son allure seuil sans laboratoire, et l'utiliser deux fois par semaine.</span>
+        </a>
+      </li>
+    </ul>
+  </aside>
+</section>
+
+<nav class="rubriques" aria-label="Rubriques">
+  <a href="/articles/entrainement"><span class="no mono">C1</span><h3>Entraînement</h3><p>Fractionné, seuil, sorties longues : construire une semaine cohérente du 800 m au 10 km, sans recette toute faite.</p><span class="bar"></span></a>
+  <a href="/articles/blessures"><span class="no mono">C2</span><h3>Blessures &amp; récupération</h3><p>Écouter les signaux, doser la reprise, savoir quand consulter : la récupération fait partie de l'entraînement.</p><span class="bar"></span></a>
+  <a href="/articles/nutrition"><span class="no mono">C3</span><h3>Nutrition du coureur</h3><p>Hydratation, sodium, repas d'avant-course : des repères pratiques, à adapter à chacun.</p><span class="bar"></span></a>
+  <a href="/articles/mental"><span class="no mono">C4</span><h3>Mental &amp; compétition</h3><p>Gérer le stress du départ, le passage à vide du troisième tour, et la tactique en peloton.</p><span class="bar"></span></a>
+</nav>
+
+<div class="bandeau-chrono" aria-hidden="true"><div class="piste">
+  <span><i>400 m</i> 1:12</span><span><i>800 m</i> 2:26</span><span><i>1 200 m</i> 3:41</span><span><i>1 500 m</i> 4:38</span><span><i>3 000 m</i> 9:52</span><span><i>5 km</i> 17:05</span><span><i>10 km</i> 35:40</span>
+  <span><i>400 m</i> 1:12</span><span><i>800 m</i> 2:26</span><span><i>1 200 m</i> 3:41</span><span><i>1 500 m</i> 4:38</span><span><i>3 000 m</i> 9:52</span><span><i>5 km</i> 17:05</span><span><i>10 km</i> 35:40</span>
+</div></div>
+
+<main class="contenu">
+  <div class="section-head">
+    <h2><span class="barre"></span>Tous les articles</h2>
+    <span class="compte mono"><b>06</b> · EN PISTE</span>
+  </div>
+  <div class="articles">
+    <article class="art">
+      <div class="entete"><span class="cat o">Entraînement</span><span class="no mono">01</span></div>
+      <h3><a href="/articles/entrainement/fractionne-court-seance-de-200-m" style="color:inherit;text-decoration:none">Fractionné court : construire une séance de 200 m</a></h3>
+      <p>Dix fois 200 m, récupération en marchant ou en trottinant ? Tout dépend de l'objectif. Une séance courte bien construite développe la vitesse sans épuiser les jambes pour la semaine. Volume, allure cible, récupération : trois réglages qui changent tout.</p>
+      <div class="pied"><span class="chrono mono">LECTURE 8 MIN</span><span class="suite">Lire →</span></div>
+    </article>
+    <article class="art">
+      <div class="entete"><span class="cat n">Nutrition</span><span class="no mono">02</span></div>
+      <h3><a href="/articles/nutrition/116-sodium-10-choses-a-savoir" style="color:inherit;text-decoration:none">Le sodium : 10 choses à savoir quand on court</a></h3>
+      <p>La fameuse marque blanche sur le maillot n'est pas un hasard. La sueur emporte du sel, en quantité très variable d'un coureur à l'autre. Dix repères simples pour comprendre ce qui se joue et adapter sa boisson aux sorties longues.</p>
+      <div class="pied"><span class="chrono mono">LECTURE 8 MIN</span><span class="suite">Lire →</span></div>
+    </article>
+    <article class="art">
+      <div class="entete"><span class="cat ">Blessures &amp; récupération</span><span class="no mono">03</span></div>
+      <h3><a href="/articles/blessures/gene-au-mollet-reprendre-sans-se-precipiter" style="color:inherit;text-decoration:none">Après une gêne au mollet : reprendre sans se précipiter</a></h3>
+      <p>Le mollet est souvent le premier à protester quand on augmente trop vite le volume. Avant toute reprise, un avis professionnel. Ensuite, une progression par paliers : marche, footing court, puis retour aux allures rapides.</p>
+      <div class="pied"><span class="chrono mono">LECTURE 6 MIN</span><span class="suite">Lire →</span></div>
+    </article>
+    <article class="art">
+      <div class="entete"><span class="cat m">Mental &amp; compétition</span><span class="no mono">04</span></div>
+      <h3><a href="/articles/mental/le-dernier-tour-gerer-la-douleur" style="color:inherit;text-decoration:none">Le dernier tour : gérer la douleur quand tout brûle</a></h3>
+      <p>Sur 1 500 m, le troisième tour est celui où tout se joue. Découper l'effort en segments, fixer un dos devant soi, relâcher les épaules : des gestes simples qui aident à tenir l'allure quand le corps réclame l'arrêt.</p>
+      <div class="pied"><span class="chrono mono">LECTURE 7 MIN</span><span class="suite">Lire →</span></div>
+    </article>
+    <article class="art">
+      <div class="entete"><span class="cat n">Nutrition</span><span class="no mono">05</span></div>
+      <h3><a href="/articles/nutrition/que-manger-la-veille-d-un-10-km" style="color:inherit;text-decoration:none">Que manger la veille d'un 10 km ?</a></h3>
+      <p>Inutile de bouleverser ses habitudes. Un repas connu, raisonnable en fibres et en graisses, pris assez tôt pour bien dormir. Le matin, un petit-déjeuner testé à l'entraînement, deux à trois heures avant le départ.</p>
+      <div class="pied"><span class="chrono mono">LECTURE 5 MIN</span><span class="suite">Lire →</span></div>
+    </article>
+    <article class="art">
+      <div class="entete"><span class="cat o">Entraînement</span><span class="no mono">06</span></div>
+      <h3><a href="/articles/entrainement/le-seuil-cette-allure-qu-on-croit-connaitre" style="color:inherit;text-decoration:none">Le seuil, cette allure qu'on croit connaître</a></h3>
+      <p>Ni trop lente ni à fond : l'allure seuil se situe à la limite du confort. On peut la repérer sans laboratoire, avec un test sur piste ou les sensations de respiration. Deux séances par semaine suffisent pour progresser.</p>
+      <div class="pied"><span class="chrono mono">LECTURE 9 MIN</span><span class="suite">Lire →</span></div>
+    </article>
+  </div>
+</main>
+
+<section class="encart">
+  <div class="inner">
+    <span class="pastille"></span>
+    <h4>Le principe du site</h4>
+    <p>Des articles écrits pour les coureurs amateurs du <strong>800 m au 10 km</strong> : entraînement, récupération, nutrition et mental. Ces contenus sont informatifs ; en cas de douleur ou de doute sur sa santé, <strong>un professionnel de santé</strong> reste le bon interlocuteur.</p>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="foot-inner">
+    <div class="marque"><div class="logo"><span class="num">1500</span><span class="nom">ALLURE <em>1 500</em></span></div><p>Le carnet du demi-fond, du 800 m au 10 km.</p></div>
+    <div><h5>Rubriques</h5><ul><li><a href="/articles/entrainement">Entraînement</a></li><li><a href="/articles/blessures">Blessures &amp; récupération</a></li><li><a href="/articles/nutrition">Nutrition</a></li><li><a href="/articles/mental">Mental &amp; compétition</a></li></ul></div>
+    <div><h5>Dossiers</h5><ul><li><a href="/articles/nutrition/116-sodium-10-choses-a-savoir">Le sodium et la sueur</a></li><li><a href="/articles/nutrition/que-manger-la-veille-d-un-10-km">Préparer son premier 10 km</a></li><li><a href="/articles/entrainement/fractionne-court-seance-de-200-m">Le fractionné expliqué</a></li></ul></div>
+  </div>
+  <div class="foot-bas"><div class="in"><span class="mono">© ALLURE 1 500</span><span class="trait"><span class="c"></span><span class="c"></span><span class="c"></span></span></div></div>
+</footer>
+</body></html>
